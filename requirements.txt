@@ -2,12 +2,10 @@ pandas
 numpy
 scikit-learn
 seaborn
-ipykernel
 matplotlib
-flask 
-dvc
+flask
+gunicorn
 catboost
 xgboost
 mlflow==2.2.2
-
 -e .
