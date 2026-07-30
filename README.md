@@ -94,8 +94,8 @@ Heart-Disease-Prediction/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/Heart-Disease-Prediction.git
-cd Heart-Disease-Prediction
+git clone https://github.com/Afroz-ali17/Heart_Disease_Prediction.git
+cd Heart_Disease_Prediction
 ```
 
 ### 2. Create Virtual Environment & Install Dependencies
