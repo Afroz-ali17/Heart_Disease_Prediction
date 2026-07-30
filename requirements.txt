@@ -7,5 +7,4 @@ flask
 gunicorn
 catboost
 xgboost
-mlflow==2.2.2
--e .
+setuptools
