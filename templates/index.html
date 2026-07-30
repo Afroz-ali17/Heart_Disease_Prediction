@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Luminescent Cardiac Diagnostic Command Center | AI Risk Telemetry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Neural Network Canvas Background -->
+    <canvas id="neural-canvas"></canvas>
+
+    <div class="page-wrapper">
+        <!-- Command Header -->
+        <header class="header-card">
+            <div class="brand-header-flex">
+                <!-- Circuit Board Heart SVG Logo -->
+                <svg class="circuit-heart-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Circuit Traces & Outer Heart Form -->
+                    <path class="heart-trace" d="M50 85 C35 70, 12 52, 12 32 C12 18, 24 10, 36 10 C43 10, 48 14, 50 18 C52 14, 57 10, 64 10 C76 10, 88 18, 88 32 C88 52, 65 70, 50 85 Z" />
+                    
+                    <!-- Inner Circuit Lines & Pathways -->
+                    <path class="heart-trace" d="M50 85 V62 M50 62 L32 44 H20 M50 62 L68 44 H80 M32 44 V28 M68 44 V28 M50 62 L50 38" />
+                    <path class="heart-trace" d="M36 22 L50 34 L64 22" />
+                    <path class="heart-trace" d="M22 34 H36 M64 34 H78" />
+
+                    <!-- Circuit Nodes -->
+                    <circle class="heart-node" cx="20" cy="44" r="2.5" />
+                    <circle class="heart-node" cx="80" cy="44" r="2.5" />
+                    <circle class="heart-node" cx="32" cy="28" r="2.5" />
+                    <circle class="heart-node" cx="68" cy="28" r="2.5" />
+                    <circle class="heart-node" cx="36" cy="22" r="2" />
+                    <circle class="heart-node" cx="64" cy="22" r="2" />
+                    <circle class="heart-node" cx="50" cy="34" r="3" />
+
+                    <!-- Pulsing Electric Core Node -->
+                    <circle class="heart-center-pulse" cx="50" cy="48" r="6" />
+                </svg>
+            </div>
+            
+            <h1>CARDIAC DIAGNOSTIC COMMAND CENTER</h1>
+            <p class="header-subtitle">Neural Clinical Biomarker Telemetry & Risk Prediction Pipeline</p>
+            
+            <div class="system-status-bar">
+                <span class="status-dot"></span>
+                <span>NEURAL ENGINE ONLINE</span>
+                <span>•</span>
+                <span>MODEL ACCURACY: HIGH</span>
+                <span>•</span>
+                <span>SYSTEM STATUS: READY</span>
+            </div>
+        </header>
+
+        <!-- ECG Wave Pattern Monitor Bar -->
+        <div class="ecg-banner">
+            <div class="ecg-scan-beam"></div>
+            <svg class="ecg-svg" preserveAspectRatio="none" viewBox="0 0 1200 60">
+                <path class="ecg-line" d="M0,30 L150,30 L160,25 L170,35 L180,30 L210,30 L220,10 L230,50 L240,5 L250,45 L260,30 L290,30 L305,20 L320,30 L450,30 L460,25 L470,35 L480,30 L510,30 L520,10 L530,50 L540,5 L550,45 L560,30 L590,30 L605,20 L620,30 L750,30 L760,25 L770,35 L780,30 L810,30 L820,10 L830,50 L840,5 L850,45 L860,30 L890,30 L905,20 L920,30 L1050,30 L1060,25 L1070,35 L1080,30 L1110,30 L1120,10 L1130,50 L1140,5 L1150,45 L1160,30 L1200,30" />
+            </svg>
+        </div>
+
+        <!-- Main Assessment Form Panel -->
+        <main class="main-card">
+            <div class="panel-header-title">
+                ⚡ Patient Telemetry Input Parameters
+            </div>
+
+            <form method="post" action="/">
+                <!-- Section 1: Demographics & Primary Vitals -->
+                <div class="section-block">
+                    <div class="section-label">
+                        <span>[01]</span> PATIENT DEMOGRAPHICS & BASELINE METRICS
+                    </div>
+                    <div class="form-grid-3">
+                        <!-- Age -->
+                        <div class="form-group">
+                            <label for="age">Patient Age <span class="unit">(Years)</span></label>
+                            <input type="number" id="age" name="age" class="input-control" placeholder="e.g. 52" min="1" max="120" required>
+                        </div>
+
+                        <!-- Sex -->
+                        <div class="form-group">
+                            <label for="sex">Gender</label>
+                            <select id="sex" name="sex" class="input-control" required>
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="1">Male (1)</option>
+                                <option value="0">Female (0)</option>
+                            </select>
+                        </div>
+
+                        <!-- Chest Pain Type -->
+                        <div class="form-group">
+                            <label for="cp">Chest Pain Type</label>
+                            <select id="cp" name="cp" class="input-control" required>
+                                <option value="" disabled selected>Select Pain Type</option>
+                                <option value="1">Typical Angina (1)</option>
+                                <option value="2">Atypical Angina (2)</option>
+                                <option value="3">Non-Anginal Pain (3)</option>
+                                <option value="4">Asymptomatic (4)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Blood Pressure & Metabolic Biomarkers -->
+                <div class="section-block">
+                    <div class="section-label">
+                        <span>[02]</span> HEMODYNAMIC & METABOLIC PROFILES
+                    </div>
+                    <div class="form-grid-3">
+                        <!-- Resting BP -->
+                        <div class="form-group">
+                            <label for="trestbps">Resting BP <span class="unit">(mm Hg)</span></label>
+                            <input type="number" id="trestbps" name="trestbps" class="input-control" placeholder="e.g. 130" min="50" max="250" required>
+                        </div>
+
+                        <!-- Serum Cholesterol -->
+                        <div class="form-group">
+                            <label for="chol">Serum Cholesterol <span class="unit">(mg/dl)</span></label>
+                            <input type="number" id="chol" name="chol" class="input-control" placeholder="e.g. 240" min="100" max="600" required>
+                        </div>
+
+                        <!-- Fasting Blood Sugar -->
+                        <div class="form-group">
+                            <label for="fbs">Fasting Sugar > 120 mg/dl</label>
+                            <select id="fbs" name="fbs" class="input-control" required>
+                                <option value="" disabled selected>Select Status</option>
+                                <option value="0">False (Normal ≤ 120)</option>
+                                <option value="1">True (Elevated > 120)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: ECG & Exercise Stress Dynamics -->
+                <div class="section-block">
+                    <div class="section-label">
+                        <span>[03]</span> ELECTROCARDIOGRAM & EXERCISE STRESS
+                    </div>
+                    <div class="form-grid-3">
+                        <!-- Resting ECG -->
+                        <div class="form-group">
+                            <label for="restecg">Resting ECG Results</label>
+                            <select id="restecg" name="restecg" class="input-control" required>
+                                <option value="" disabled selected>Select Result</option>
+                                <option value="0">Normal (0)</option>
+                                <option value="1">ST-T Wave Abnormality (1)</option>
+                                <option value="2">Left Ventricular Hypertrophy (2)</option>
+                            </select>
+                        </div>
+
+                        <!-- Max Heart Rate -->
+                        <div class="form-group">
+                            <label for="thalach">Max Heart Rate <span class="unit">(bpm)</span></label>
+                            <input type="number" id="thalach" name="thalach" class="input-control" placeholder="e.g. 150" min="60" max="230" required>
+                        </div>
+
+                        <!-- Exercise Induced Angina -->
+                        <div class="form-group">
+                            <label for="exang">Exercise Angina</label>
+                            <select id="exang" name="exang" class="input-control" required>
+                                <option value="" disabled selected>Select Status</option>
+                                <option value="0">No (0)</option>
+                                <option value="1">Yes (1)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: ST Wave Deflect & Fluoroscopy Telemetry -->
+                <div class="section-block">
+                    <div class="section-label">
+                        <span>[04]</span> ST WAVE DEPRESSION & VASCULAR FLUOROSCOPY
+                    </div>
+                    <div class="form-grid-4 form-grid-2">
+                        <!-- ST Depression (Oldpeak) -->
+                        <div class="form-group">
+                            <label for="oldpeak">ST Depression (Oldpeak) <span class="unit">(mm)</span></label>
+                            <input type="number" step="0.1" id="oldpeak" name="oldpeak" class="input-control" placeholder="e.g. 1.4" min="0.0" max="10.0" required>
+                        </div>
+
+                        <!-- ST Slope -->
+                        <div class="form-group">
+                            <label for="slope">ST Peak Exercise Slope</label>
+                            <select id="slope" name="slope" class="input-control" required>
+                                <option value="" disabled selected>Select Slope</option>
+                                <option value="1">Upsloping (1)</option>
+                                <option value="2">Flat (2)</option>
+                                <option value="3">Downsloping (3)</option>
+                            </select>
+                        </div>
+
+                        <!-- Major Vessels -->
+                        <div class="form-group">
+                            <label for="ca">Major Vessels Fluoroscopy</label>
+                            <select id="ca" name="ca" class="input-control" required>
+                                <option value="" disabled selected>Select Vessel Count</option>
+                                <option value="0">0 Major Vessels</option>
+                                <option value="1">1 Major Vessel</option>
+                                <option value="2">2 Major Vessels</option>
+                                <option value="3">3 Major Vessels</option>
+                            </select>
+                        </div>
+
+                        <!-- Thalassemia -->
+                        <div class="form-group">
+                            <label for="thal">Thalassemia Result</label>
+                            <select id="thal" name="thal" class="input-control" required>
+                                <option value="" disabled selected>Select Defect State</option>
+                                <option value="3">Normal (3)</option>
+                                <option value="6">Fixed Defect (6)</option>
+                                <option value="7">Reversible Defect (7)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit">
+                    <span>EXECUTE NEURAL RISK DIAGNOSTIC ANALYSIS</span>
+                    <span>⚡</span>
+                </button>
+            </form>
+        </main>
+
+        <footer class="footer-text">
+            NEURAL CARDIAC DIAGNOSTIC MODEL • END-TO-END CLINICAL RISK PREDICTION PIPELINE
+        </footer>
+    </div>
+
+    <!-- Neural Canvas Particle Network Script -->
+    <script>
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Particles initialization
+        const particleCount = 65;
+        const particles = [];
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.4,
+                vy: (Math.random() - 0.5) * 0.4,
+                radius: Math.random() * 2 + 1,
+                color: Math.random() > 0.4 ? '#00F0FF' : '#0ABAB5'
+            });
+        }
+
+        function drawNeuralNetwork() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw connecting lines
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 140) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(0, 240, 255, ${0.18 * (1 - dist / 140)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Draw & update particles
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.shadowColor = p.color;
+                ctx.shadowBlur = 6;
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+
+            requestAnimationFrame(drawNeuralNetwork);
+        }
+
+        drawNeuralNetwork();
+    </script>
+</body>
+</html>
