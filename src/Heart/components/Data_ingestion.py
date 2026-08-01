@@ -23,6 +23,10 @@ class DataIngestion:
             dataset_path = os.path.join("Notebook_Experiments", "Data", "heart.csv")
             if not os.path.exists(dataset_path):
                 dataset_path = self.ingestion_config.raw_data_path
+            if not os.path.exists(dataset_path):
+                current_dir = os.path.dirname(os.path.abspath(__file__))
+                root_dir = os.path.abspath(os.path.join(current_dir, "..", "..", ".."))
+                dataset_path = os.path.join(root_dir, "Artifacts", "raw_data.csv")
             data = pd.read_csv(dataset_path)
             logging.info("Read the Data from the csv file")
 
