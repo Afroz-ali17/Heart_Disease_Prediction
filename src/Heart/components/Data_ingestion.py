@@ -20,7 +20,10 @@ class DataIngestion:
     def initiate_data_ingestion(self):
         logging.info("Data ingestion started")
         try:
-            data = pd.read_csv("Notebook_Experiments\Data\heart.csv")
+            dataset_path = os.path.join("Notebook_Experiments", "Data", "heart.csv")
+            if not os.path.exists(dataset_path):
+                dataset_path = self.ingestion_config.raw_data_path
+            data = pd.read_csv(dataset_path)
             logging.info("Read the Data from the csv file")
 
             os.makedirs(os.path.dirname(os.path.join(self.ingestion_config.raw_data_path)), exist_ok=True)

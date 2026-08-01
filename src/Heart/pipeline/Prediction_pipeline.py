@@ -22,8 +22,25 @@ class PredictPipeline:
             if not os.path.exists(model_path):
                 model_path = os.path.join("Artifacts", "Model.pkl")
 
-            preprocessor=load_object(preprocessor_path)
-            model=load_object(model_path)
+            try:
+                preprocessor=load_object(preprocessor_path)
+                model=load_object(model_path)
+            except Exception as load_err:
+                logging.info(f"Artifact loading failed ({load_err}), auto-regenerating model artifacts...")
+                from src.Heart.components.Data_ingestion import DataIngestion
+                from src.Heart.components.Data_transformation import DataTransformation
+                from src.Heart.components.Model_trainer import ModelTrainer
+
+                ingestion = DataIngestion()
+                train_path, test_path = ingestion.initiate_data_ingestion()
+                transformation = DataTransformation()
+                train_arr, test_arr = transformation.initialize_data_transformation(train_path, test_path)
+                trainer = ModelTrainer()
+                trainer.initate_model_training(train_arr, test_arr)
+
+                preprocessor = load_object(preprocessor_path)
+                model = load_object(model_path)
+
             scaled_data=preprocessor.transform(features)
             pred=model.predict(scaled_data)
             return pred
