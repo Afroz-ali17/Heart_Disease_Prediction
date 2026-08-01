@@ -11,8 +11,17 @@ class PredictPipeline:
     
     def predict(self,features):
         try:
-            preprocessor_path=os.path.join("Artifacts","Preprocessor.pkl")
-            model_path=os.path.join("Artifacts","Model.pkl")
+            current_dir = os.path.dirname(os.path.abspath(__file__))
+            root_dir = os.path.abspath(os.path.join(current_dir, "..", "..", ".."))
+
+            preprocessor_path = os.path.join(root_dir, "Artifacts", "Preprocessor.pkl")
+            model_path = os.path.join(root_dir, "Artifacts", "Model.pkl")
+
+            if not os.path.exists(preprocessor_path):
+                preprocessor_path = os.path.join("Artifacts", "Preprocessor.pkl")
+            if not os.path.exists(model_path):
+                model_path = os.path.join("Artifacts", "Model.pkl")
+
             preprocessor=load_object(preprocessor_path)
             model=load_object(model_path)
             scaled_data=preprocessor.transform(features)

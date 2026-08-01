@@ -1,5 +1,6 @@
 /raw_data.csv
 /test_data.csv
 /train_data.csv
-/Preprocessor.pkl
-/Model.pkl
+# Track model artifacts so deployment environments (e.g. Render) can load them
+# /Preprocessor.pkl
+# /Model.pkl
